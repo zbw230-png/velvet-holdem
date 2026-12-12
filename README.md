@@ -59,6 +59,9 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tools/t
 - 首次加载约 58 MB（Godot WebAssembly 运行时 37 MB + 游戏资源 21 MB，含中文字体），之后走浏览器缓存。
 - 浏览器里没有 UDP，所以**网页版是单机牌桌**；局域网联机请在桌面版里用「联机牌桌」。
 
+![手机横屏](shots/mobile.png)
+![网页版](shots/web.png)
+
 ## 联机
 
 - 大厅点「联机牌桌」→「创建房间」：会显示本机地址（`192.168.x.x:7777`），把地址发给同一 Wi-Fi 的朋友。
