@@ -108,7 +108,7 @@ func _draw() -> void:
 		ring = Design.BRASS
 	draw_arc(avatar_c, avatar_r, 0, TAU, 40, ring, 1.0 if compact else 1.2, true)
 	var initial := name.substr(0, 1) if name.length() > 0 else "?"
-	draw_string(Design.serif(600), Vector2(avatar_c.x - avatar_r, avatar_c.y + avatar_r * 0.38),
+	draw_string(Design.sans(600), Vector2(avatar_c.x - avatar_r, avatar_c.y + avatar_r * 0.38),
 		initial, HORIZONTAL_ALIGNMENT_CENTER, avatar_r * 2.0, int(avatar_r * 1.05), Color(Design.INK, 0.88 * dim))
 
 	var gap := 8.0 if compact else 12.0

@@ -62,7 +62,7 @@ func _ready() -> void:
 	preset_row.alignment = BoxContainer.ALIGNMENT_END
 	_row1.add_child(preset_row)
 
-	var labels := ["最小", "½池", "⅔池", "满池", "全下"]
+	var labels := ["最小", "1/2池", "2/3池", "满池", "全下"]
 	for i in labels.size():
 		var b := Design.button(labels[i], "quiet", 10, 24)
 		b.add_theme_stylebox_override("normal", Design.box(Color(1, 1, 1, 0.03), 5, Design.HAIRLINE, 1, 8, 0))
@@ -248,7 +248,7 @@ func set_data(view: Dictionary, human: Dictionary, act: Dictionary) -> void:
 
 
 func _reset_action_labels() -> void:
-	var names := ["最小", "½池", "⅔池", "满池", "全下"]
+	var names := ["最小", "1/2池", "2/3池", "满池", "全下"]
 	for i in _presets.size():
 		_presets[i].text = names[i]
 	amount_label.text = "—"
@@ -277,7 +277,7 @@ func _configure_actions() -> void:
 	var two_thirds := clampi(current + int(pot * 0.666), min_to, max_to)
 	var full := clampi(current + pot, min_to, max_to)
 	var targets := [min_to, half, two_thirds, full, max_to]
-	var names := ["最小", "½池", "⅔池", "满池", "全下"]
+	var names := ["最小", "1/2池", "2/3池", "满池", "全下"]
 	for i in _presets.size():
 		_presets[i].text = "%s %s" % [names[i], Design.money(int(targets[i]))]
 		_presets[i].disabled = not can_raise

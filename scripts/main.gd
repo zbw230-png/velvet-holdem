@@ -56,8 +56,9 @@ var _join_ip := ""
 var _ui_test := false
 var _ui_test_done := false
 var compact := false
+var web_params: Dictionary = {}
 var _rotate_overlay: Control
-var _rotate_glyph: Label
+var _rotate_glyph: Control
 var _rotate_title: Label
 var _rotate_hint: Label
 var _orbiting := false
@@ -87,6 +88,7 @@ var _last_phase := ""
 func _ready() -> void:
 	rng.randomize()
 	_parse_args()
+	_read_web_params()
 	_configure_display()
 	_build_world()
 	sfx = Sfx.new()
@@ -102,7 +104,10 @@ func _ready() -> void:
 	elif _host_test or _join_ip != "":
 		title_screen.open()
 	elif auto_play:
-		_start_session({"name": "林深", "chips": 2000, "sb": 10, "bb": 20, "bots": _auto_bots, "mode": _auto_mode})
+		_start_session({"name": str(web_params.get("name", "林深")), "chips": 2000, "sb": 10, "bb": 20, "bots": _auto_bots, "mode": _auto_mode})
+	elif web_params.get("auto", "") == "1":
+		_auto_bots = int(web_params.get("bots", "5"))
+		_start_session({"name": str(web_params.get("name", "林深")), "chips": 2000, "sb": 10, "bb": 20, "bots": _auto_bots, "mode": "cash"})
 	else:
 		title_screen.open()
 	set_process(true)
@@ -112,6 +117,18 @@ func _ready() -> void:
 		_on_online_join(_join_ip, 7777)
 	if _debug_ui != "":
 		_apply_debug_ui()
+
+
+## Web builds can be driven from the URL, e.g. /?auto=1&bots=5&name=Lin
+func _read_web_params() -> void:
+	if not OS.has_feature("web"):
+		return
+	var raw = JavaScriptBridge.eval(
+		"JSON.stringify(Object.fromEntries(new URLSearchParams(location.search)))", true)
+	if raw is String and raw != "":
+		var parsed = JSON.parse_string(raw)
+		if parsed is Dictionary:
+			web_params = parsed
 
 
 func _host_test_flow() -> void:
@@ -459,9 +476,11 @@ func _build_rotate_overlay() -> void:
 	col.add_theme_constant_override("separation", 10)
 	center.add_child(col)
 
-	var glyph := Design.serif_label("↻", 64, Design.BRASS, 500)
-	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(glyph)
+	var center_box := CenterContainer.new()
+	center_box.custom_minimum_size = Vector2(0, 64)
+	col.add_child(center_box)
+	var glyph := RotateGlyph.new()
+	center_box.add_child(glyph)
 	_rotate_glyph = glyph
 
 	var title := Design.label("请将手机横屏", 16, Design.INK, 500)
@@ -539,7 +558,7 @@ func _layout_hud() -> void:
 		_rotate_overlay.visible = vp.x < vp.y * 0.95
 		var base_size := clampf(minf(vp.x, vp.y) * 0.09, 14.0, 40.0)
 		if _rotate_title != null:
-			_rotate_glyph.add_theme_font_size_override("font_size", int(base_size * 2.2))
+			_rotate_glyph.custom_minimum_size = Vector2(base_size * 2.4, base_size * 2.4)
 			_rotate_title.add_theme_font_size_override("font_size", int(base_size))
 			_rotate_hint.add_theme_font_size_override("font_size", int(base_size * 0.55))
 	top_bar.visible = not title_screen.visible and not _rotate_overlay.visible
@@ -1134,8 +1153,8 @@ func _sync_seat_cards() -> void:
 			var scl := Vector3(1, 1, 1)
 			if hero:
 				var side := -1.0 if k == 0 else 1.0
-				var card_z := 0.33 if compact else 0.56
-				var hero_scale := 1.65 if compact else 1.26
+				var card_z := 0.27 if compact else 0.56
+				var hero_scale := 1.55 if compact else 1.26
 				target = Vector3(side * (0.14 if compact else 0.125), 0.02, card_z)
 				rot_y = side * -0.10
 				rot_x = 0.20

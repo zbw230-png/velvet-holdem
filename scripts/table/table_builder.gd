@@ -106,9 +106,12 @@ func _make_materials() -> void:
 	_wood_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	_brass_mat = StandardMaterial3D.new()
-	_brass_mat.albedo_color = Color("b08a45")
-	_brass_mat.metallic = 0.75
-	_brass_mat.roughness = 0.35
+	_brass_mat.albedo_color = Color("d9b877")
+	_brass_mat.metallic = 0.6
+	_brass_mat.roughness = 0.32
+	_brass_mat.emission_enabled = true
+	_brass_mat.emission = Color("6b4d18")
+	_brass_mat.emission_energy_multiplier = 0.35
 	_brass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	_leather_mat = StandardMaterial3D.new()
