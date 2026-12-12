@@ -622,6 +622,10 @@ func _on_start_requested(config: Dictionary) -> void:
 
 
 func _on_online_requested() -> void:
+	# browsers cannot open UDP sockets, so the ENet table is desktop-only
+	if OS.has_feature("web"):
+		_toast("网页版为单机牌桌 · 局域网联机请使用桌面版")
+		return
 	online_modal.open(0)
 
 

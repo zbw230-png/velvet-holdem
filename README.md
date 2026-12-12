@@ -2,19 +2,27 @@
 
 对 [zbw230-png/newHoldem](https://github.com/zbw230-png/newHoldem)（Velvet Hold'em，网页版 3D 实时多人德州）的 **Godot 4 桌面复刻**：同一套 "私人牌会" 视觉语言、无限注德州规则、陪练 AI，以及可联机的牌桌。
 
+**在线直接玩（桌面 / 手机浏览器）**：https://zbw230-png.github.io/velvet-holdem/
+
+手机上请横屏；竖屏会提示旋转。触摸可完成全部操作（入座、弃牌 / 让牌 / 跟注 / 加注、滑条、快捷下注键），单指拖动可转视角。
+
 ![牌桌](shots/client05.png)
 
 ## 怎么跑
 
-**方式一（推荐）**：双击 `run.bat`。脚本依次查找 `..\tools\Godot_v4.7.2-stable_win64.exe`、环境变量 `GODOT_EXE`、PATH 里的 `godot`；首次运行会先建立导入缓存（字体与全局类），再启动游戏。
+**直接打开网页版**：https://zbw230-png.github.io/velvet-holdem/ （首次加载约 58 MB：Godot WebAssembly 运行时 + 游戏资源 + 中文字体，之后走浏览器缓存）
+
+**方式一（推荐，本地）**：双击 `run.bat`。脚本依次查找 `..\tools\Godot_v4.7.2-stable_win64.exe`、环境变量 `GODOT_EXE`、PATH 里的 `godot`；首次运行会先建立导入缓存（字体与全局类），再启动游戏。
 
 **方式二**：用 Godot 4.7 打开本文件夹（`project.godot`），按 F5（编辑器会自动完成首次导入）。
 
-命令行也可以：
+**重新发布网页版**：
 
 ```bat
-Godot_v4.7.2-stable_win64.exe --path "C:\...\velvet-holdem"
+Godot_v4.7.2-stable_win64_console.exe --headless --path . --export-release "Web" "export/web/index.html"
 ```
+
+把 `export/web/` 的内容推到 `gh-pages` 分支即可（站点会从该分支发布，`.nojekyll` 已在其中）。
 
 ## 玩法
 
@@ -42,6 +50,14 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://tools/t
 ```
 
 当前结果：**49 项断言全部通过**。
+
+## 手机 / 网页版
+
+- 地址：https://zbw230-png.github.io/velvet-holdem/ ，手机浏览器直接打开。
+- **横屏**游玩（竖屏会显示"请旋转"提示）。宽度小于 1000px 时自动切到紧凑布局：更小的座位牌、更大的触控按钮、隐藏底部提示行、牌面放大。
+- 全部操作都能点：入座、弃牌 / 让牌 / 跟注、加注滑条、最小 / 1/2 / 2/3 / 满池 / 全下快捷键、立即下一局、补码、牌型表、记录。单指拖动可转动视角。
+- 首次加载约 58 MB（Godot WebAssembly 运行时 37 MB + 游戏资源 21 MB，含中文字体），之后走浏览器缓存。
+- 浏览器里没有 UDP，所以**网页版是单机牌桌**；局域网联机请在桌面版里用「联机牌桌」。
 
 ## 联机
 
